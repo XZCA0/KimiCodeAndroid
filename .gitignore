@@ -1,0 +1,28 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# 签名与密钥
+*.jks
+*.keystore
+keystore.properties
+
+# 内置大文件资源（由 scripts/fetch_assets.sh 下载）
+app/src/main/assets/node-arm64.bin
+app/src/main/assets/ubuntu-base-arm64.bin
+
+# 构建产物
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# 系统文件
+.DS_Store
+Thumbs.db
