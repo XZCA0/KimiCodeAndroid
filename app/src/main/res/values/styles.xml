@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">#FF1B1B1F</item>
+        <item name="android:colorAccent">#FF2962FF</item>
+        <item name="android:windowBackground">#FF070B14</item>
+        <item name="android:textColorPrimary">#FF1B1B1F</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowActionBarOverlay">true</item>
+    </style>
+</resources>

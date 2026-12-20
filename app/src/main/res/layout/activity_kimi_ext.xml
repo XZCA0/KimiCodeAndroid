@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="返回" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Kimi 扩展管理"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnTabMcp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="MCP" />
+
+        <Button
+            android:id="@+id/btnTabSkills"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Skills" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/panelMcp"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="添加一个 MCP Server 到 ~/.kimi-code/config.toml" />
+
+            <EditText
+                android:id="@+id/etMcpName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="服务器名称，例如 filesystem" />
+
+            <EditText
+                android:id="@+id/etMcpCommand"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="启动命令，例如 npx" />
+
+            <EditText
+                android:id="@+id/etMcpArgs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="参数，例如 -y @modelcontextprotocol/server-filesystem /sdcard" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnAddMcp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="追加配置" />
+
+                <Button
+                    android:id="@+id/btnViewConfig"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="查看配置" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvMcpOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="12sp"
+                android:textColor="#FF37474F" />
+        </LinearLayout>
+    </ScrollView>
+
+    <ScrollView
+        android:id="@+id/panelSkills"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="创建 Skill 到 ~/.kimi-code/skills/&lt;名称&gt;/SKILL.md" />
+
+            <EditText
+                android:id="@+id/etSkillName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="技能名称" />
+
+            <EditText
+                android:id="@+id/etSkillContent"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:gravity="top"
+                android:hint="SKILL.md 内容（Markdown）"
+                android:inputType="textMultiLine" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnSaveSkill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="保存技能" />
+
+                <Button
+                    android:id="@+id/btnListSkills"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="列出技能" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvSkillsOutput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textSize="12sp"
+                android:textColor="#FF37474F" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

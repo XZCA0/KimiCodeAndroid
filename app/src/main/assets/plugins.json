@@ -1,0 +1,18 @@
+{
+  "plugins": [
+    {
+      "id": "hello",
+      "name": "命令实验室",
+      "version": "1.0.0",
+      "desc": "演示插件 JS 桥：执行 Termux 命令、读取凭证、打开 Kimi Web",
+      "url": "file:///android_asset/plugins/hello.html"
+    },
+    {
+      "id": "cheatsheet",
+      "name": "Kimi 命令速查",
+      "version": "1.0.0",
+      "desc": "常用斜杠命令与 MCP / Skill 提示",
+      "url": "file:///android_asset/plugins/cheatsheet.html"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kimi web</string>
+    <string name="status_ready">准备就绪</string>
+    <string name="btn_plugins">App 插件</string>
+    <string name="btn_kimi_ext">Kimi 扩展</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_retry">重试</string>
+    <string name="a11y_desc">Kimi web 用它来直接操控手机：点击、输入、滑动、读屏、启动应用。仅在你主动开启后生效。</string>
+</resources>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>命令实验室</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f4f6fa;color:#1b1b1f}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:#5f6368;font-size:14px}
+  .row{margin:16px 0}
+  button{background:#2962ff;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:14px;margin-right:8px}
+  input{width:60%;padding:10px;border:1px solid #dadce0;border-radius:8px;font-size:14px}
+  pre{background:#fff;border-radius:8px;padding:12px;min-height:80px;white-space:pre-wrap;font-size:13px}
+</style>
+</head>
+<body>
+<h1>命令实验室</h1>
+<p>这是一个真正运行在 App 内的插件：通过 KimiBridge 调用 Termux 命令。</p>
+<div class="row">
+  <input id="cmd" value="echo hello from KimiCode Mobile">
+  <button onclick="run()">执行</button>
+</div>
+<div class="row">
+  <button onclick="token()">读取 Web Token</button>
+  <button onclick="KimiBridge.openKimiWeb()">打开 Kimi Web</button>
+  <button onclick="KimiBridge.toast('插件桥接正常')">Toast 测试</button>
+</div>
+<pre id="out">等待执行…</pre>
+<script>
+  function run(){var c=document.getElementById('cmd').value;document.getElementById('out').textContent='执行中…';KimiBridge.runCommand(c);}
+  function onKimiResult(code,msg){document.getElementById('out').textContent='exit='+code+'\n'+msg;}
+  window.onKimiResult=onKimiResult;
+  function token(){document.getElementById('out').textContent='Token: '+KimiBridge.getToken();}
+</script>
+</body>
+</html>

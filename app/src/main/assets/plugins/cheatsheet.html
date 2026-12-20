@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi 命令速查</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;padding:24px;background:#f4f6fa;color:#1b1b1f}
+  h1{font-size:22px;margin:0 0 12px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+  td,th{padding:10px 12px;border-bottom:1px solid #eef0f3;text-align:left;font-size:14px}
+  th{background:#eef2ff}
+  code{background:#eef2ff;padding:2px 6px;border-radius:4px}
+</style>
+</head>
+<body>
+<h1>Kimi Code 常用命令</h1>
+<table>
+<tr><th>命令</th><th>作用</th></tr>
+<tr><td><code>/login</code></td><td>登录 Kimi 账号或配置 API Key</td></tr>
+<tr><td><code>/init</code></td><td>生成 / 刷新 AGENTS.md</td></tr>
+<tr><td><code>/plan on</code></td><td>开启规划模式</td></tr>
+<tr><td><code>/compact</code></td><td>压缩上下文</td></tr>
+<tr><td><code>/mcp-config</code></td><td>交互式管理 MCP Servers</td></tr>
+<tr><td><code>/plugins</code></td><td>管理 Kimi 插件</td></tr>
+<tr><td><code>/skill:名称</code></td><td>调用指定 Skill</td></tr>
+<tr><td><code>/web</code></td><td>把当前会话交接到浏览器</td></tr>
+</table>
+<p style="font-size:12px;color:#5f6368">MCP 配置位于 ~/.kimi-code/mcp.json，Skill 位于 ~/.kimi-code/skills/。</p>
+</body>
+</html>

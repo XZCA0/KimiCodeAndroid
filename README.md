@@ -1,6 +1,6 @@
 # Kimi web · KimiCodeAndroid
 
-![release](https://img.shields.io/badge/release-v4.7.8-2f6f4e) ![platform](https://img.shields.io/badge/platform-Android-3d7ec2) ![abi](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86__64-555) ![license](https://img.shields.io/badge/license-MIT-c27b1f)
+![release](https://img.shields.io/badge/release-v4.7.8-2f6f4e) ![platform](https://img.shields.io/badge/platform-Android%208.0%2B-3d7ec2) ![abi](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86__64-555) ![license](https://img.shields.io/badge/license-MIT-c27b1f)
 
 把 [Kimi Code](https://www.moonshot.cn/)（`@moonshot-ai/kimi-code`）的 Web 界面「装进」安卓手机：
 在 App 内部署一套 Ubuntu + Node.js 环境，本地启动 `kimi web` 服务，并以全局横屏、沉浸式全屏、桌面比例的方式呈现。
@@ -12,12 +12,22 @@
 
 ## 📌 项目状态
 
-| 模块 | 状态      | 说明                       |
-| ---- | --------- | -------------------------- |
-| 文档 | ✅ 已完成 | 本 README                  |
-| APK  | ✅ 已发布 | v4.7.8 · 见 Releases       |
-| 源码 | ⏳ 待补充 | 尚未提交至本仓库           |
-| 许可 | MIT       | 内置第三方组件遵循各自许可 |
+| 模块 | 状态      | 说明                                       |
+| ---- | --------- | ------------------------------------------ |
+| 源码 | ✅ 已开源 | 完整 Android 工程，可直接构建              |
+| 文档 | ✅ 已完成 | 本 README                                  |
+| APK  | ✅ 已发布 | v4.7.8（见 Releases，内置 arm64 运行环境） |
+| 许可 | MIT       | 内置第三方组件遵循各自许可                 |
+
+### 关键版本
+
+| 组件          | 版本                                     |
+| ------------- | ---------------------------------------- |
+| 应用版本      | 4.7.8（versionCode 30）                  |
+| 系统要求      | Android 8.0+（minSdk 26 / targetSdk 34） |
+| Node.js       | 24.24.0（arm64）                         |
+| Ubuntu rootfs | 24.04.5 base（arm64）                    |
+| Gradle / AGP  | 8.9 / 8.6.1                              |
 
 ---
 
@@ -38,11 +48,11 @@
 
 ## 📥 下载与安装
 
-1. 在 [Releases](../../releases) 中下载最新 `KimiCodeMobile-v4.7.8.apk`（约 85 MB，已内置 arm64 运行环境）。
+1. 在 [Releases](../../releases) 下载最新 `KimiCodeMobile-v4.7.8.apk`（约 85 MB，已内置 arm64 运行环境）。
 2. 安装到手机（首次安装需允许「安装未知来源应用」）。
 3. 打开 **Kimi web**，等待首次启动的环境准备完成。
 
-> 安装包内已内置 arm64 的 Ubuntu 与 Node.js，**arm64 设备无需联网即可完成环境准备**；
+> 安装包已内置 arm64 的 Ubuntu 与 Node.js，**arm64 设备无需联网即可完成环境准备**；
 > 其它架构的设备首次启动时会自动联网下载对应资源。
 
 ---
@@ -57,8 +67,8 @@
 ├─────────────────────────────────────────────────────────────────────┤
 │ KimiEngine            环境自检 · 快连复用 · 端口探测 · 自动重启     │
 ├─────────────────────────────────────────────────────────────────────┤
-│ proot  →  Ubuntu 24.04 rootfs (arm64)                               │
-│   ├─ /opt/node/bin    Node.js 24                                    │
+│ proot  →  Ubuntu 24.04.5 rootfs (arm64)                             │
+│   ├─ /opt/node/bin    Node.js 24.24.0                               │
 │   └─ kimi             @moonshot-ai/kimi-code（npm 全局）            │
 ├─────────────────────────────────────────────────────────────────────┤
 │ AndroidBridge              loopback HTTP + token                    │
@@ -67,19 +77,19 @@
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
-- **rootfs**：内置 `ubuntu-base`（arm64），使用自研 `TarGzExtractor` 解压（兼容 gzip + PAX / 长路径 / 软硬链接）。
-- **Node**：内置 Node.js 24（arm64），其它架构首次运行时自动从镜像下载。
+- **rootfs**：内置 `ubuntu-base` 24.04.5（arm64），使用自研 `TarGzExtractor` 解压（兼容 gzip + PAX / 长路径 / 软硬链接）。
+- **Node**：内置 Node.js 24.24.0（arm64），其它架构首次运行时自动从镜像下载。
 - **proot**：`jniLibs` 内置 proot 相关 `.so`（arm64-v8a / armeabi-v7a / x86_64）。
 - **连接**：`kimi web` 仅监听 `127.0.0.1`，App 通过共享日志读取 token 与端口，
   并配合「端口可达性探测 + 自动重启」形成自愈闭环。
 
 ### 架构支持
 
-| ABI         | 内置资源                     | 首次启动行为                 |
-| ----------- | ---------------------------- | ---------------------------- |
-| arm64-v8a   | ✅ Node.js 24 + Ubuntu 24.04 | 本地解压，可离线完成环境准备 |
-| armeabi-v7a | —                            | 联网下载对应架构资源         |
-| x86_64      | —                            | 联网下载对应架构资源         |
+| ABI         | 内置资源                   | 首次启动行为                 |
+| ----------- | -------------------------- | ---------------------------- |
+| arm64-v8a   | ✅ Node.js + Ubuntu rootfs | 本地解压，可离线完成环境准备 |
+| armeabi-v7a | —                          | 联网下载对应架构资源         |
+| x86_64      | —                          | 联网下载对应架构资源         |
 
 ---
 
@@ -88,25 +98,34 @@
 ```
 KimiCodeAndroid/
 ├── app/
-│   ├── build.gradle                     # 应用构建配置
+│   ├── build.gradle                        # 应用构建配置（minSdk 26 / targetSdk 34 / 3 个 ABI）
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── java/com/kimicode/mobile/    # 全部 Java 源码（无 AndroidX，纯 framework API）
-│       ├── jniLibs/                     # proot 相关 .so（3 个 ABI）
-│       ├── res/                         # 布局、图标、主题
+│       ├── java/com/kimicode/mobile/       # 18 个 Java 类，无 AndroidX，纯 framework API
+│       │   ├── MainActivity.java           # 横屏沉浸式容器 + 首启流程
+│       │   ├── KimiEngine.java             # 环境自检 / 快连 / 端口探测 / 自动重启
+│       │   ├── UbuntuRunner.java           # proot 启动 kimi web、解析 token 与端口
+│       │   ├── TarGzExtractor.java         # gzip + PAX / 长路径 / 软硬链接解压
+│       │   ├── AndroidBridge.java          # loopback HTTP + token 鉴权
+│       │   ├── KimiAccessibilityService.java
+│       │   ├── KimiKeepAliveService.java   # 前台服务保活
+│       │   ├── BootReceiver.java           # 开机自启
+│       │   └── …                           # 其余 UI / 权限 / 插件相关类
+│       ├── jniLibs/                        # proot 相关 .so（arm64-v8a / armeabi-v7a / x86_64）
+│       ├── res/                            # 布局、图标、主题、无障碍配置
 │       └── assets/
-│           ├── agent-brain.md           # 注入给 Kimi Agent 的手机操作说明
-│           ├── android-cli.js           # 手机能力 CLI（权限 / 存储 / 录音 / 操控等）
-│           ├── plugins.json             # 插件描述
-│           ├── plugins/                 # 内置示例插件
-│           ├── node-arm64.bin           # ★ 内置 Node.js（不随仓库分发）
-│           └── ubuntu-base-arm64.bin    # ★ 内置 Ubuntu rootfs（不随仓库分发）
+│           ├── agent-brain.md              # 注入给 Kimi Agent 的手机操作说明
+│           ├── android-cli.js              # 手机能力 CLI（权限 / 存储 / 录音 / 操控等）
+│           ├── plugins.json                # 插件描述
+│           ├── plugins/                    # 内置示例插件（hello / cheatsheet）
+│           ├── node-arm64.bin              # ★ 内置 Node.js（脚本下载，不入库）
+│           └── ubuntu-base-arm64.bin       # ★ 内置 Ubuntu rootfs（脚本下载，不入库）
 ├── scripts/
-│   └── fetch_assets.sh                  # 一键下载内置资源
-├── build.gradle                         # 根构建脚本
+│   └── fetch_assets.sh                     # 一键下载内置资源
+├── build.gradle                            # 根构建脚本
 ├── settings.gradle
 ├── gradle.properties
-├── gradlew / gradle/wrapper/            # Gradle 8.9 wrapper
+├── gradlew / gradlew.bat / gradle/wrapper/ # Gradle 8.9 wrapper
 ├── LICENSE
 └── README.md
 ```
@@ -128,12 +147,12 @@ KimiCodeAndroid/
 
 内置资源体积较大（约 86 MB），**不随仓库分发**，二选一：
 
-| 方式      | 做法                           | 适用场景                     |
-| --------- | ------------------------------ | ---------------------------- |
-| A（推荐） | `bash scripts/fetch_assets.sh` | 离线安装，APK 自带运行环境   |
-| B（轻量） | 跳过本步直接构建               | APK 体积小，首次启动联网下载 |
+| 方式      | 做法                           | 适用场景                       |
+| --------- | ------------------------------ | ------------------------------ |
+| A（推荐） | `bash scripts/fetch_assets.sh` | 离线安装，APK 自带运行环境     |
+| B（轻量） | 跳过本步直接构建               | APK 体积更小，首次启动联网下载 |
 
-方式 A 会将 `node-arm64.bin` 与 `ubuntu-base-arm64.bin` 下载到 `app/src/main/assets/`。
+方式 A 会把 `node-arm64.bin` 与 `ubuntu-base-arm64.bin` 下载到 `app/src/main/assets/`。
 
 ### 2. 构建 APK
 
@@ -181,21 +200,21 @@ KimiCodeAndroid/
 
 ## ❓ 常见问题
 
-| 问题 | 回答 |
-| --- | --- |
+| 问题                            | 回答                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------------ |
 | 为什么 APK 很大、首次启动很慢？ | 内置了 Ubuntu 系统与 Node.js（约 86 MB），首次启动还需安装 Kimi Code；之后再次进入走快连，秒开。 |
-| 非 arm64 手机能用吗？ | 可以。arm64 有内置资源；armeabi-v7a / x86_64 首次启动时自动联网下载对应架构资源。 |
-| 为什么强制横屏？ | 为了让 Kimi Code 的桌面版 Web 界面以电脑比例完整显示，本项目设计为全局横屏沉浸式。 |
-| 和 Moonshot AI 是什么关系？ | 无任何隶属关系。本项目只是把官方的 Kimi Code 跑在手机上，并套了一个横屏容器。 |
-| 需要 root 或 Termux 吗？ | 都不需要。环境准备、服务启动全部由 App 内部完成。 |
+| 非 arm64 手机能用吗？           | 可以。arm64 有内置资源；armeabi-v7a / x86_64 首次启动时自动联网下载对应架构资源。                |
+| 为什么强制横屏？                | 为了让 Kimi Code 的桌面版 Web 界面以电脑比例完整显示，本项目设计为全局横屏沉浸式。               |
+| 需要 root 或 Termux 吗？        | 都不需要。环境准备、服务启动全部由 App 内部完成。                                                |
+| 和 Moonshot AI 是什么关系？     | 无任何隶属关系。本项目只是把官方的 Kimi Code 跑在手机上，并套了一个横屏容器。                    |
 
 ---
 
 ## 🗓️ 版本记录
 
-| 版本   | 日期       | 说明                                                                  |
-| ------ | ---------- | --------------------------------------------------------------------- |
-| v4.7.8 | 2026-12-21 | 首个公开发布：Ubuntu + Node.js 内置环境、横屏桌面容器、Agent 手机操控 |
+| 版本   | 日期       | 说明                                                  |
+| ------ | ---------- | ----------------------------------------------------- |
+| v4.7.8 | 2026-12-21 | 首个公开发布：源码开源、APK 发布，内置 arm64 运行环境 |
 
 ---
 
@@ -204,7 +223,7 @@ KimiCodeAndroid/
 欢迎提交 Issue 与 Pull Request。提交前请确保：
 
 1. 能通过 `./gradlew assembleDebug` 构建；
-2. 不引入新的第三方二进制资源（大文件请通过脚本下载）；
+2. 不把大体积二进制资源提交进仓库（`.bin` 已在 `.gitignore` 中忽略，请通过 `scripts/fetch_assets.sh` 获取）；
 3. 代码风格与现有 `com.kimicode.mobile` 包保持一致。
 
 ---
