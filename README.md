@@ -59,26 +59,7 @@
 
 ## 🧠 工作原理
 
-```mermaid
-flowchart TD
-    subgraph APP["Android App"]
-        A["MainActivity<br/>横屏 · 沉浸式全屏"]
-        W["WebView<br/>桌面 UA · 电脑比例"]
-        E["KimiEngine<br/>自检 · 快连 · 端口探测 · 自动重启"]
-        G["AndroidBridge<br/>loopback HTTP + token"]
-        S["无障碍服务 / 保活服务"]
-    end
-    subgraph RT["Ubuntu 24.04.5 rootfs（proot）"]
-        N["Node.js 24.24.0"]
-        K["kimi web<br/>@moonshot-ai/kimi-code"]
-    end
-    A --> W
-    W ---|"HTTP 127.0.0.1:port"| K
-    E -->|"proot 启动"| K
-    K --- N
-    E --- G
-    G -.->|"tap / swipe / type / screenshot"| S
-```
+![KimiCodeAndroid 架构示意](docs/architecture.png)
 
 - **rootfs**：内置 `ubuntu-base` 24.04.5（arm64），使用自研 `TarGzExtractor` 解压（兼容 gzip + PAX / 长路径 / 软硬链接）。
 - **Node**：内置 Node.js 24.24.0（arm64），其它架构首次运行时自动从镜像下载。
@@ -116,6 +97,8 @@ KimiCodeAndroid/
 │           ├── plugins/
 │           ├── node-arm64.bin
 │           └── ubuntu-base-arm64.bin
+├── docs/
+│   └── architecture.png
 ├── scripts/
 │   └── fetch_assets.sh
 ├── build.gradle
