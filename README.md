@@ -59,22 +59,25 @@
 
 ## 🧠 工作原理
 
-```
-┌──────────────────────────── Android App ────────────────────────────┐
-│ MainActivity          横屏 · 沉浸式全屏 · 隐藏状态栏 / 导航栏       │
-│ WebView               桌面 UA · 电脑比例 viewport                   │
-│         ↕  http://127.0.0.1:<port>（仅本机回环 + token 鉴权）       │
-├─────────────────────────────────────────────────────────────────────┤
-│ KimiEngine            环境自检 · 快连复用 · 端口探测 · 自动重启     │
-├─────────────────────────────────────────────────────────────────────┤
-│ proot  →  Ubuntu 24.04.5 rootfs (arm64)                             │
-│   ├─ /opt/node/bin    Node.js 24.24.0                               │
-│   └─ kimi             @moonshot-ai/kimi-code（npm 全局）            │
-├─────────────────────────────────────────────────────────────────────┤
-│ AndroidBridge              loopback HTTP + token                    │
-│ KimiAccessibilityService   tap / swipe / type / screenshot / launch │
-│ KimiKeepAliveService       前台服务 + 唤醒锁 + 开机自启             │
-└─────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TD
+    subgraph APP["Android App"]
+        A["MainActivity<br/>横屏 · 沉浸式全屏"]
+        W["WebView<br/>桌面 UA · 电脑比例"]
+        E["KimiEngine<br/>自检 · 快连 · 端口探测 · 自动重启"]
+        G["AndroidBridge<br/>loopback HTTP + token"]
+        S["无障碍服务 / 保活服务"]
+    end
+    subgraph RT["Ubuntu 24.04.5 rootfs（proot）"]
+        N["Node.js 24.24.0"]
+        K["kimi web<br/>@moonshot-ai/kimi-code"]
+    end
+    A --> W
+    W ---|"HTTP 127.0.0.1:port"| K
+    E -->|"proot 启动"| K
+    K --- N
+    E --- G
+    G -.->|"tap / swipe / type / screenshot"| S
 ```
 
 - **rootfs**：内置 `ubuntu-base` 24.04.5（arm64），使用自研 `TarGzExtractor` 解压（兼容 gzip + PAX / 长路径 / 软硬链接）。
@@ -98,37 +101,48 @@
 ```
 KimiCodeAndroid/
 ├── app/
-│   ├── build.gradle                        # 应用构建配置（minSdk 26 / targetSdk 34 / 3 个 ABI）
+│   ├── build.gradle
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── java/com/kimicode/mobile/       # 18 个 Java 类，无 AndroidX，纯 framework API
-│       │   ├── MainActivity.java           # 横屏沉浸式容器 + 首启流程
-│       │   ├── KimiEngine.java             # 环境自检 / 快连 / 端口探测 / 自动重启
-│       │   ├── UbuntuRunner.java           # proot 启动 kimi web、解析 token 与端口
-│       │   ├── TarGzExtractor.java         # gzip + PAX / 长路径 / 软硬链接解压
-│       │   ├── AndroidBridge.java          # loopback HTTP + token 鉴权
-│       │   ├── KimiAccessibilityService.java
-│       │   ├── KimiKeepAliveService.java   # 前台服务保活
-│       │   ├── BootReceiver.java           # 开机自启
-│       │   └── …                           # 其余 UI / 权限 / 插件相关类
-│       ├── jniLibs/                        # proot 相关 .so（arm64-v8a / armeabi-v7a / x86_64）
-│       ├── res/                            # 布局、图标、主题、无障碍配置
+│       ├── java/com/kimicode/mobile/
+│       ├── jniLibs/arm64-v8a/
+│       ├── jniLibs/armeabi-v7a/
+│       ├── jniLibs/x86_64/
+│       ├── res/
 │       └── assets/
-│           ├── agent-brain.md              # 注入给 Kimi Agent 的手机操作说明
-│           ├── android-cli.js              # 手机能力 CLI（权限 / 存储 / 录音 / 操控等）
-│           ├── plugins.json                # 插件描述
-│           ├── plugins/                    # 内置示例插件（hello / cheatsheet）
-│           ├── node-arm64.bin              # ★ 内置 Node.js（脚本下载，不入库）
-│           └── ubuntu-base-arm64.bin       # ★ 内置 Ubuntu rootfs（脚本下载，不入库）
+│           ├── agent-brain.md
+│           ├── android-cli.js
+│           ├── plugins.json
+│           ├── plugins/
+│           ├── node-arm64.bin
+│           └── ubuntu-base-arm64.bin
 ├── scripts/
-│   └── fetch_assets.sh                     # 一键下载内置资源
-├── build.gradle                            # 根构建脚本
+│   └── fetch_assets.sh
+├── build.gradle
 ├── settings.gradle
 ├── gradle.properties
-├── gradlew / gradlew.bat / gradle/wrapper/ # Gradle 8.9 wrapper
+├── gradlew
+├── gradlew.bat
+├── gradle/wrapper/
 ├── LICENSE
 └── README.md
 ```
+
+核心类位于 `app/src/main/java/com/kimicode/mobile/`：
+
+| 文件                          | 作用                                      |
+| ----------------------------- | ----------------------------------------- |
+| MainActivity.java             | 横屏沉浸式容器、首次启动流程              |
+| KimiEngine.java               | 环境自检、快连复用、端口探测与自动重启    |
+| UbuntuRunner.java             | proot 启动 kimi web，解析 token 与端口    |
+| TarGzExtractor.java           | gzip + PAX / 长路径 / 软硬链接解压        |
+| AndroidBridge.java            | loopback HTTP + token 鉴权                |
+| KimiAccessibilityService.java | tap / swipe / type / screenshot / launch  |
+| KimiKeepAliveService.java     | 前台服务 + 唤醒锁保活                     |
+| BootReceiver.java             | 开机自启                                  |
+| assets/agent-brain.md         | 注入给 Kimi Agent 的手机操作说明          |
+| assets/android-cli.js         | 手机能力 CLI（权限 / 存储 / 录音 / 操控） |
+| scripts/fetch_assets.sh       | 下载 Ubuntu rootfs 与 Node.js             |
 
 ---
 
